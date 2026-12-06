@@ -1,0 +1,83 @@
+/* ===== 1. Design tokens: change colours here only ===== */
+:root {
+  --bg: #0a111e;      /* page background */
+  --panel: #0e1727;   /* side panel */
+  --card: #132036;    /* cards */
+  --line: #24324a;    /* borders */
+  --ink: #e8edf6;     /* main text */
+  --mute: #9aa6b8;    /* secondary text */
+  --red: #d0281d;     /* brand / buttons */
+  --fire: #ff7a3d;
+  --flood: #4dabf7;
+  --storm: #a58bff;
+  --heat: #fcc419;
+}
+
+/* hazard colour helper: add class t-fire etc. and use var(--c) */
+.t-fire  { --c: var(--fire); }
+.t-flood { --c: var(--flood); }
+.t-storm { --c: var(--storm); }
+.t-heat  { --c: var(--heat); }
+
+/* ===== 2. Base ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Manrope, system-ui, sans-serif;
+}
+h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 800; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.mute { color: var(--mute); }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ===== 3. Top bar ===== */
+.top {
+  position: sticky; top: 0; z-index: 1000;
+  height: 60px; padding: 0 16px;
+  display: flex; align-items: center; gap: 14px;
+  background: #0b1322; border-bottom: 1px solid var(--line);
+}
+.logo { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 800; font-size: 18px; }
+.filters { display: flex; gap: 8px; flex: 1; overflow-x: auto; }
+.links a { color: var(--mute); text-decoration: none; padding: 8px 10px; font-weight: 600; }
+.links a:hover { color: var(--ink); }
+.pill {
+  min-height: 38px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card);
+  display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap;
+}
+
+/* ===== 4. App layout: panel left, map right ===== */
+.app {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  height: calc(100vh - 60px);
+}
+.side { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; }
+.side-head { padding: 16px; }
+.side-head h1 { font-size: 20px; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 16px; }
+.tab { flex: 1; min-height: 42px; border: 0; background: none; color: var(--mute); font-weight: 700; border-bottom: 2px solid transparent; }
+.tab.active { color: var(--ink); border-color: var(--red); }
+.side-body { flex: 1; overflow-y: auto; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+
+.mapbox { position: relative; }
+#map { position: absolute; inset: 0; background: #0b1424; }
+.overlay { position: absolute; top: 14px; left: 14px; z-index: 500; }
+
+/* ===== 5. Sections below the app ===== */
+.band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px); }
+.band.alt { background: var(--panel); border-top: 1px solid var(--line); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+/* ===== 6. Phone layout ===== */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; height: auto; }
+  .mapbox { height: 55vh; order: -1; }   /* map on top on phones */
+  .links { display: none; }
+}
+
+/* ===== TODO (Phase 4+): marker pulse, alert list, tour card, stats bars, forecast chart ===== */
