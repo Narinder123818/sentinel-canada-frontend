@@ -1,36 +1,28 @@
-/* =========================================================
-   DATA LAYER  —  the ONLY file that changes when the backend is ready.
-
-   Every alert must have these fields (share this with the backend team):
-   id      string   unique id, e.g. "ab-fm"
-   type    string   "fire" | "flood" | "storm" | "heat"
-   name    string   short headline
-   place   string   "City, PR"
-   region  string   "west" | "prairies" | "central" | "atlantic" | "north"
-   lon,lat number   coordinates
-   sev     number   1 Advisory, 2 Watch, 3 Warning, 4 Emergency
-   score   number   AI risk score 0–100
-   leadH   number   hours until expected impact
-   pop     number   people in the alert zone
-   hAgo    number   hours since the alert was issued
-   ========================================================= */
-
-const SAMPLE_ALERTS = [
-  { id:'ab-fm', type:'fire',  name:'Wildfire moving toward the city', place:'Fort McMurray, AB', region:'prairies', lon:-111.4,  lat:56.7,  sev:4, score:91, leadH:18, pop:68000,   hAgo:2 },
-  { id:'nt-yk', type:'fire',  name:'Lightning-started fires nearby',  place:'Yellowknife, NT',   region:'north',    lon:-114.4,  lat:62.45, sev:3, score:78, leadH:30, pop:20000,   hAgo:5 },
-  { id:'bc-kl', type:'fire',  name:'High fire danger in the valley',  place:'Kelowna, BC',       region:'west',     lon:-119.5,  lat:49.9,  sev:2, score:64, leadH:48, pop:150000,  hAgo:8 },
-  { id:'mb-wp', type:'flood', name:'Red River expected to rise 1.2 m', place:'Winnipeg, MB',     region:'prairies', lon:-97.1,   lat:49.9,  sev:3, score:76, leadH:40, pop:750000,  hAgo:3 },
-  { id:'nb-fr', type:'flood', name:'Saint John River flood warning',  place:'Fredericton, NB',   region:'atlantic', lon:-66.6,   lat:45.96, sev:3, score:72, leadH:26, pop:65000,   hAgo:1 },
-  { id:'on-ot', type:'storm', name:'Severe thunderstorms possible',   place:'Ottawa, ON',        region:'central',  lon:-75.7,   lat:45.4,  sev:3, score:74, leadH:9,  pop:1000000, hAgo:0.7 },
-  { id:'ns-hx', type:'storm', name:'Post-tropical storm, high winds', place:'Halifax, NS',       region:'atlantic', lon:-63.6,   lat:44.65, sev:2, score:61, leadH:66, pop:440000,  hAgo:9 },
-  { id:'on-to', type:'heat',  name:'Extreme heat warning',            place:'Toronto, ON',       region:'central',  lon:-79.4,   lat:43.7,  sev:2, score:66, leadH:22, pop:2800000, hAgo:4 }
-  // TODO: add more sample alerts
-];
-
-const API = {
-  getAlerts() {
-    return Promise.resolve(SAMPLE_ALERTS);
-    // When the backend is ready, replace the line above with:
-    // return fetch('http://localhost:8000/api/alerts').then(r => r.json());
-  }
+/* Sentinel Canada — DATA LAYER: the only file to change when the backend is ready */
+/* ================= DATA LAYER — replace with your backend later ================= */
+// Each alert: id, type (fire|flood|storm|heat), name, place, region, lon, lat,
+// sev (1 Advisory .. 4 Emergency), score (0-100), leadH (hours to impact), pop, hAgo (hours since issued)
+const SAMPLE=[
+ ['ab-fm','fire','Wildfire moving toward the city','Fort McMurray, AB','prairies',-111.4,56.7,4,91,18,68000,2],
+ ['ab-hl','fire','Fast-growing fire north of town','High Level, AB','prairies',-117.1,58.5,4,88,12,4000,1],
+ ['nt-yk','fire','Lightning-started fires nearby','Yellowknife, NT','north',-114.4,62.45,3,78,30,20000,5],
+ ['bc-pg','fire','Fire weather turning extreme','Prince George, BC','west',-122.75,53.9,3,73,28,77000,6],
+ ['sk-lr','fire','Fires spreading in boreal forest','La Ronge, SK','prairies',-105.3,55.1,3,70,34,2700,10],
+ ['bc-kl','fire','High fire danger in the valley','Kelowna, BC','west',-119.5,49.9,2,64,48,150000,8],
+ ['qc-cb','fire','Forest fire risk rising','Chibougamau, QC','central',-74.4,49.9,2,58,60,7500,12],
+ ['yt-wh','fire','Dry conditions building','Whitehorse, YT','west',-135.05,60.72,1,45,72,28000,16],
+ ['mb-wp','flood','Red River expected to rise 1.2 m','Winnipeg, MB','prairies',-97.1,49.9,3,76,40,750000,3],
+ ['nb-fr','flood','Saint John River flood warning','Fredericton, NB','atlantic',-66.6,45.96,3,72,26,65000,1],
+ ['bc-ab','flood','Atmospheric river flood watch','Abbotsford, BC','west',-122.3,49.05,2,63,54,160000,7],
+ ['qc-mt','flood','Rivière des Prairies flood watch','Montréal, QC','central',-73.6,45.55,2,60,44,120000,14],
+ ['on-ot','storm','Severe thunderstorms, possible tornado','Ottawa, ON','central',-75.7,45.4,3,74,9,1000000,.7],
+ ['ab-cg','storm','Large hail and damaging winds','Calgary, AB','prairies',-114.07,51.05,3,71,14,1300000,2.5],
+ ['ns-hx','storm','Post-tropical storm, high winds','Halifax, NS','atlantic',-63.6,44.65,2,61,66,440000,9],
+ ['nl-sj','storm','Winter storm and coastal surge','St. John\'s, NL','atlantic',-52.7,47.56,2,57,50,110000,19],
+ ['on-to','heat','Extreme heat warning','Toronto, ON','central',-79.4,43.7,2,66,22,2800000,4]
+].map(a=>({id:a[0],type:a[1],name:a[2],place:a[3],region:a[4],lon:a[5],lat:a[6],sev:a[7],score:a[8],leadH:a[9],pop:a[10],hAgo:a[11]}));
+const API={
+  // Later: getAlerts:()=>fetch('/api/alerts').then(r=>r.json())
+  getAlerts:()=>Promise.resolve(SAMPLE)
 };
+/* =============================================================================== */

@@ -1,93 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sentinel Canada</title>
-
-  <!-- Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <!-- Leaflet map library (CSS) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <!-- Our styles -->
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel Canada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<header class="top">
+  <a class="logo" href="#app" aria-label="Sentinel Canada">
+    <svg width="28" height="32" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28 6v10c0 8-6 14-13 17C8 30 2 24 2 16V6z" fill="var(--red)"/><path d="M6 18h5l2-5 4 9 2-4h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Sentinel Canada</span></a>
+  <button class="pill" id="regionBtn" aria-haspopup="dialog">All of Canada ▾</button>
+  <div class="hz" id="filters" role="group" aria-label="Hazard filters"></div>
+  <nav><a href="#how">How it works</a><a href="#prepare">Prepare</a><a href="#signup">Get alerts</a></nav>
+</header>
 
-  <!-- ============ TOP BAR (Phase 1–2) ============ -->
-  <header class="top">
-    <a class="logo" href="#app">
-      <svg width="28" height="32" viewBox="0 0 30 34" aria-hidden="true">
-        <path d="M15 1 28 6v10c0 8-6 14-13 17C8 30 2 24 2 16V6z" fill="#d0281d"/>
-        <path d="M6 18h5l2-5 4 9 2-4h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Sentinel Canada</span>
-    </a>
-    <button class="pill" id="regionBtn">All of Canada ▾</button>
-    <div class="filters" id="filters"><!-- hazard buttons are added by app.js --></div>
-    <nav class="links">
-      <a href="#how">How it works</a>
-      <a href="#prepare">Prepare</a>
-      <a href="#signup">Get alerts</a>
-    </nav>
-  </header>
-
-  <!-- ============ MAIN APP: panel + map (Phase 4–7) ============ -->
-  <main class="app" id="app">
-    <aside class="side">
-      <div class="side-head">
-        <h1 id="title">Active climate alerts</h1>
-        <p class="mute" id="subtitle">Wildfire, flood, storm and heat risk across Canada.</p>
-      </div>
-      <div class="tabs">
-        <button class="tab active" data-tab="list">Alert list</button>
-        <button class="tab" data-tab="stats">Region stats</button>
-        <button class="tab" data-tab="cast">AI forecast</button>
-      </div>
-      <div class="side-body" id="sideBody"><!-- filled by app.js --></div>
-    </aside>
-
-    <div class="mapbox">
-      <div id="map"></div>
-      <div class="overlay" id="overlay"><!-- stats strip, filled by app.js --></div>
+<main class="app" id="app">
+  <aside class="side">
+    <div class="shead">
+      <h1 id="title">Active climate alerts</h1>
+      <p id="subtitle">Wildfire, flood, storm and heat risk across Canada.</p>
+      <div class="counts" id="counts"></div>
     </div>
-  </main>
-
-  <!-- ============ HOW IT WORKS (Phase 8) ============ -->
-  <section class="band" id="how">
-    <div class="wrap">
-      <h2>How Sentinel works</h2>
-      <p class="mute">TODO: four cards — Detect, Predict, Warn, Act.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="list">Alert list</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="stats">Region stats</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="cast">AI forecast</button>
     </div>
-  </section>
+    <div class="sbody" id="sbody"></div>
+    <div class="note" id="note"></div>
+  </aside>
+  <div class="mapbox">
+    <div id="lmap" hidden></div>
+    <svg id="smap" viewBox="0 0 555 410" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of Canada with active alerts"></svg>
+    <div class="overlay" id="overlay"></div>
+    <div class="zoom" id="zoomCtl"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="all" aria-label="Show all of Canada">⤢</button></div>
+    <div class="mapnote" id="mapnote">Schematic map · sample data</div>
+  </div>
+</main>
 
-  <!-- ============ PREPARE (Phase 8) ============ -->
-  <section class="band alt" id="prepare">
-    <div class="wrap">
-      <h2>Be ready before the alert</h2>
-      <p class="mute">TODO: 72-hour checklist with progress bar + 911 box.</p>
-    </div>
-  </section>
+<dialog id="regDlg" aria-labelledby="regH">
+  <h2 id="regH">Which region would you like to see?</h2>
+  <p>Choose a region and the map will tour its highest-risk alerts. You can change it at any time from the top bar.</p>
+  <div class="regions" id="regions"></div>
+</dialog>
 
-  <!-- ============ SIGN-UP (Phase 8) ============ -->
-  <section class="band" id="signup">
-    <div class="wrap">
-      <h2>Get warned for where you live</h2>
-      <p class="mute">TODO: form — postal code, hazards, channel, phone/email.</p>
-    </div>
-  </section>
+<section class="band" id="how"><div class="wrap">
+  <h2>How Sentinel works</h2>
+  <p class="lede">An AI agent pipeline watches the country around the clock and turns raw signals into clear instructions for residents and responders.</p>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#4dabf722"/><circle cx="22" cy="22" r="7" fill="none" stroke="var(--flood)" stroke-width="2.5"/><path d="M22 6v6M22 32v6M6 22h6M32 22h6" stroke="var(--flood)" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Detect</h3><p>Satellite hot spots, weather stations and river gauges are pulled in every few minutes.</p></div>
+    <div class="step"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#a58bff22"/><path d="M10 30l7-8 6 5 11-13" fill="none" stroke="var(--storm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Predict</h3><p>Machine-learning models score each community's risk up to 7 days ahead.</p></div>
+    <div class="step"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#ff7a3d22"/><path d="M22 10l12 22H10z" fill="none" stroke="var(--fire)" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 18v6M22 28v1" stroke="var(--fire)" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Warn</h3><p>A Claude-powered LangGraph agent writes plain-language alerts for people in the zone.</p></div>
+    <div class="step"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#d0281d22"/><path d="M13 23l6 6 12-13" fill="none" stroke="var(--redt)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Act</h3><p>Residents get checklists and directions; responders see where to send help first.</p></div>
+  </div>
+  <div class="src"><span class="mute">Planned data:</span><span>NASA FIRMS hot spots</span><span>Canadian Wildland Fire Information System</span><span>Environment and Climate Change Canada</span><span>Water Survey of Canada</span></div>
+</div></section>
 
-  <footer class="band alt">
-    <div class="wrap mute">
-      <b>Sentinel Canada</b> — AI early warning for climate disasters.<br>
-      Group 5 “Ctrl C + Ctrl V” · AML 3303 · Lambton College
-    </div>
-  </footer>
+<section class="band" id="prepare"><div class="wrap">
+  <h2>Be ready before the alert</h2>
+  <p class="lede">A 72-hour readiness checklist. Your progress is saved in this browser.</p>
+  <div class="pgrid">
+    <div><div class="prog"><span id="ptext">0 done</span><div class="bar"><i id="pbar" style="width:0"></i></div></div><ul class="check" id="check"></ul></div>
+    <div class="sos"><b>911</b><p>If you are in immediate danger, call 911. Follow evacuation orders from local officials right away.</p><ul><li>Know two ways out of your neighbourhood</li><li>Pick a meeting place outside the risk zone</li><li>Keep phones charged when an alert is active</li></ul></div>
+  </div>
+</div></section>
 
-  <!-- Scripts: order matters (data → map → app) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/app.js"></script>
+<section class="band" id="signup"><div class="wrap signup">
+  <div><h2>Get warned for where you live</h2><p class="lede">Choose your area, the hazards you care about and how to reach you. Sentinel messages you only when your community is at risk.</p></div>
+  <form id="form" novalidate>
+    <label for="postal">Postal code<input id="postal" placeholder="K1A 0A6" autocomplete="postal-code" maxlength="7"></label>
+    <fieldset><legend>Hazards</legend><div class="opts"><label><input type="checkbox" name="hz" value="fire" checked> Wildfire</label><label><input type="checkbox" name="hz" value="flood" checked> Flood</label><label><input type="checkbox" name="hz" value="storm" checked> Severe storm</label><label><input type="checkbox" name="hz" value="heat"> Extreme heat</label></div></fieldset>
+    <fieldset><legend>Send alerts by</legend><div class="opts"><label><input type="radio" name="ch" value="text message" checked> Text message</label><label><input type="radio" name="ch" value="email"> Email</label><label><input type="radio" name="ch" value="app notification"> App notification</label></div></fieldset>
+    <label for="contact">Phone or email<input id="contact" autocomplete="email"></label>
+    <span class="err" id="err"></span>
+    <button class="btn" type="submit">Subscribe to alerts</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line);font-size:13px;color:var(--mute)"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
+  <div><b style="color:var(--ink)">Sentinel Canada</b> — AI early warning for climate disasters.<br>Group 5 “Ctrl C + Ctrl V” · AML 3303 capstone · Lambton College</div>
+  <div>Prototype. Alerts shown are sample data, not real warnings.<br>For official alerts follow Alert Ready and local authorities.</div>
+</div></footer>
+
+<!-- Order matters: Leaflet -> data -> map -> app -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
