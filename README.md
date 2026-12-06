@@ -13,6 +13,7 @@ AML 3303 Software Tools and Emerging Technologies Â· Group 5 "Ctrl C + Ctrl V" Â
 - **Guided alert tour**: "Now showing: alert 1 of N" with Previous/Next buttons and arrow keys, risk score, impact time, people at risk, what to do now, and directions
 - **Region stats**: headline numbers, 24-hour alert activity, alerts by level, top 5 highest-risk communities
 - **AI forecast**: 7-day risk chart with an uncertainty band and warning threshold, plus "Why the AI flagged this" factor contributions
+- **Ask Sentinel chat assistant (RAG)**: answers questions about active alerts, alert levels, the AI forecast and how to prepare for wildfires, floods, storms and heat, with sources
 - **Hazard filters**, a 72-hour readiness checklist (saved in the browser) and an alert sign-up form
 - Works on phones and desktops
 
@@ -41,6 +42,15 @@ getAlerts: () => fetch('https://<backend>/api/alerts').then(r => r.json())
 ```
 
 Each alert needs: `id, type, name, place, region, lon, lat, sev (1-4), score (0-100), leadH, pop, hAgo`. Optional: `trend` (7 risk values) and `drivers` (model feature contributions).
+
+## Ask Sentinel chat assistant
+
+The chat (`js/chat.js`) runs in two modes:
+
+- **Demo mode (default):** retrieves the best-matching passages from the knowledge base in `js/knowledge.js` (BM25-style keyword search) and answers questions about the live alerts directly from the alert data.
+- **AI mode:** set `CHAT_API_URL` at the top of `js/chat.js` to the team's RAG backend (LangGraph + Claude + vector store). The site sends `POST { question, history }` and expects `{ answer, sources: [{ title, url? }] }`. If the backend is unreachable, the chat falls back to demo mode.
+
+The passages in `js/knowledge.js` can be loaded into the backend's vector store so both modes answer from the same content.
 
 ## Planned data sources
 
